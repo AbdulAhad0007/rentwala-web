@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+/* Dark mode is class-driven (.dark on <html>), set before paint by the theme script. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* RentWala semantic tokens — mirror packages/constants/src/tokens.ts */
+:root {
+  --rw-background: #f8f7fc;
+  --rw-surface: #ffffff;
+  --rw-surface-muted: #f1eff8;
+  --rw-border: #e4e0ef;
+  --rw-border-strong: #cbc5db;
+  --rw-text: #100d19;
+  --rw-text-muted: #4f4964;
+  --rw-text-subtle: #6e6783;
+  --rw-primary: #7c3aed;
+  --rw-primary-pressed: #5b21b6;
+  --rw-primary-soft: #ede5ff;
+  --rw-accent: #a78bfa;
+  --rw-success: #16a34a;
+  --rw-warning: #f59e0b;
+  --rw-error: #ef4444;
+  --rw-wordmark: #3b1590;
+  color-scheme: light;
+}
+
+.dark {
+  --rw-background: #100d19;
+  --rw-surface: #1b1627;
+  --rw-surface-muted: #16121f;
+  --rw-border: #2c253c;
+  --rw-border-strong: #3b3350;
+  --rw-text: #f4f2fa;
+  --rw-text-muted: #b9b2cc;
+  --rw-text-subtle: #8d86a3;
+  --rw-primary: #8b5cf6;
+  --rw-primary-pressed: #6d28d9;
+  --rw-primary-soft: rgb(124 58 237 / 0.18);
+  --rw-accent: #a78bfa;
+  --rw-success: #22c55e;
+  --rw-warning: #fbbf24;
+  --rw-error: #f87171;
+  --rw-wordmark: #f4f2fa;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--rw-background);
+  --color-surface: var(--rw-surface);
+  --color-surface-muted: var(--rw-surface-muted);
+  --color-line: var(--rw-border);
+  --color-line-strong: var(--rw-border-strong);
+  --color-fg: var(--rw-text);
+  --color-fg-muted: var(--rw-text-muted);
+  --color-fg-subtle: var(--rw-text-subtle);
+  --color-primary: var(--rw-primary);
+  --color-primary-pressed: var(--rw-primary-pressed);
+  --color-primary-soft: var(--rw-primary-soft);
+  --color-accent: var(--rw-accent);
+  --color-success: var(--rw-success);
+  --color-warning: var(--rw-warning);
+  --color-danger: var(--rw-error);
+  --color-wordmark: var(--rw-wordmark);
+  --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --radius-sheet: 2rem;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  background: var(--rw-background);
+}
+
+body {
+  background: var(--rw-background);
+  color: var(--rw-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 240ms var(--ease-standard), color 240ms var(--ease-standard);
+}
+
+/* ---------------------------------------------------------------------------
+   Brand intro — port of animations/rentwala_logo_animation.html
+   Timeline mirrors SPLASH_TIMELINE in @rentwala/constants.
+--------------------------------------------------------------------------- */
+.rw-intro .a { animation-fill-mode: both; transform-box: fill-box; transform-origin: center; }
+.rw-intro .drop { animation: rw-drop 0.95s cubic-bezier(0.3, 0.7, 0.4, 1) 0.1s both; }
+.rw-intro .float { animation: rw-float 2.6s ease-in-out 2.6s infinite; }
+.rw-intro .shadow { animation: rw-sh 0.6s ease-out 0.55s both, rw-shp 2.6s ease-in-out 2.6s infinite; }
+.rw-intro .disc { animation: rw-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.85s both; }
+.rw-intro .bld { animation: rw-rise 0.7s cubic-bezier(0.2, 0.8, 0.3, 1) 1.2s both; }
+.rw-intro .shade { animation: rw-fade 0.5s ease-out 1.75s both; }
+.rw-intro .ring { animation: rw-ring 1.2s ease-out 0.75s both; }
+.rw-intro .wm { animation: rw-slide 0.8s cubic-bezier(0.2, 0.8, 0.3, 1) 1.6s both; }
+.rw-intro .rev { animation: rw-rev 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) 1.6s both; transform-origin: 0% 50%; }
+.rw-intro.leaving { animation: rw-out 0.38s ease-out both; }
+
+@keyframes rw-drop { 0% { transform: translateY(-170px); opacity: 0 } 35% { opacity: 1 } 50% { transform: translateY(0) } 68% { transform: translateY(-22px) } 84% { transform: translateY(0) } 92% { transform: translateY(-6px) } 100% { transform: translateY(0) } }
+@keyframes rw-float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
+@keyframes rw-sh { 0% { transform: scale(0); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+@keyframes rw-shp { 0%, 100% { transform: scale(1) } 50% { transform: scale(0.82) } }
+@keyframes rw-pop { 0% { transform: scale(0) } 100% { transform: scale(1) } }
+@keyframes rw-rise { 0% { transform: translateY(60px); opacity: 0 } 100% { transform: translateY(0); opacity: 1 } }
+@keyframes rw-fade { 0% { opacity: 0 } 100% { opacity: 1 } }
+@keyframes rw-ring { 0% { transform: scale(0.3); opacity: 0.7 } 100% { transform: scale(2.4); opacity: 0 } }
+@keyframes rw-slide { 0% { transform: translateX(-40px); opacity: 0 } 100% { transform: translateX(0); opacity: 1 } }
+@keyframes rw-rev { 0% { transform: scaleX(0) } 100% { transform: scaleX(1) } }
+@keyframes rw-out { to { opacity: 0; visibility: hidden } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-intro .a { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; }
+}

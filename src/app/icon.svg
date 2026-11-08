@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 140 180">
+<style>.d{display:none}@media (prefers-color-scheme: dark){.l{display:none}.d{display:inline}}</style>
+<g class="l"><defs><linearGradient id="rwPinlight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#6D28D9"/></linearGradient>
+<clipPath id="rwDisclight"><circle cx="80" cy="59" r="40"/></clipPath></defs>
+
+<path d="M80,169 C60,149 20,109 20,64 A60,60 0 0 1 140,64 C140,109 100,149 80,169 Z" fill="url(#rwPinlight)" stroke="url(#rwPinlight)" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="80" cy="59" r="40" fill="#3B1590"/>
+<g clip-path="url(#rwDisclight)"><path d="M80,28 L60,48 L60,104 L80,104 Z" fill="#EDE5FF"/><path d="M80,28 L100,48 L100,104 L80,104 Z" fill="#C3A9FD"/></g></g><g class="d"><defs><linearGradient id="rwPindark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+<clipPath id="rwDiscdark"><circle cx="80" cy="59" r="40"/></clipPath></defs>
+
+<path d="M80,169 C60,149 20,109 20,64 A60,60 0 0 1 140,64 C140,109 100,149 80,169 Z" fill="url(#rwPindark)" stroke="url(#rwPindark)" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="80" cy="59" r="40" fill="#2E1065"/>
+<g clip-path="url(#rwDiscdark)"><path d="M80,28 L60,48 L60,104 L80,104 Z" fill="#F5F1FF"/><path d="M80,28 L100,48 L100,104 L80,104 Z" fill="#C3A9FD"/></g></g></svg>
