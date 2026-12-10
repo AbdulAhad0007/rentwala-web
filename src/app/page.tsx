@@ -90,18 +90,25 @@ export default async function Home() {
       </section>
 
       <section id="owners" className="mx-auto max-w-6xl px-4 py-16">
-        <div className="rounded-sheet bg-gradient-to-br from-[#7C3AED] to-[#4C1D95] p-10 text-white md:p-14">
+        <div className="rounded-sheet bg-gradient-to-br from-[#64748B] to-[#334155] p-10 text-white md:p-14">
           <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Have an empty garage or shop?</h2>
           <p className="mt-4 max-w-2xl text-white/80">
             Set your own hourly, daily or monthly price and availability. Every owner and listing is verified by our team before going live.
           </p>
-          <Link href="/login" className="mt-8 inline-flex h-12 items-center rounded-2xl bg-white px-6 font-bold text-[#4C1D95]">
+          <Link href="/login" className="mt-8 inline-flex h-12 items-center rounded-2xl bg-white px-6 font-bold text-[#0F172A]">
             Start listing
           </Link>
         </div>
       </section>
 
-      <footer className="border-t border-line py-10 text-center text-sm text-fg-subtle">© {new Date().getFullYear()} RentWala</footer>
+      <footer className="border-t border-line py-10 text-center text-sm text-fg-subtle">
+        <div className="flex flex-wrap items-center justify-center gap-6">
+          <span>© {new Date().getFullYear()} RentWala</span>
+          <Link href="/privacy" className="hover:text-fg">Privacy Policy</Link>
+          <Link href="/terms" className="hover:text-fg">Terms of Service</Link>
+          <Link href="/delete-account" className="hover:text-fg">Delete Account</Link>
+        </div>
+      </footer>
     </main>
   );
 }

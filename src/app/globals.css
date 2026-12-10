@@ -5,42 +5,42 @@
 
 /* RentWala semantic tokens — mirror packages/constants/src/tokens.ts */
 :root {
-  --rw-background: #f8f7fc;
+  --rw-background: #f8fafc;
   --rw-surface: #ffffff;
-  --rw-surface-muted: #f1eff8;
-  --rw-border: #e4e0ef;
-  --rw-border-strong: #cbc5db;
-  --rw-text: #100d19;
-  --rw-text-muted: #4f4964;
-  --rw-text-subtle: #6e6783;
-  --rw-primary: #7c3aed;
-  --rw-primary-pressed: #5b21b6;
-  --rw-primary-soft: #ede5ff;
-  --rw-accent: #a78bfa;
+  --rw-surface-muted: #f1f5f9;
+  --rw-border: #e2e8f0;
+  --rw-border-strong: #cbd5e1;
+  --rw-text: #0f172a;
+  --rw-text-muted: #475569;
+  --rw-text-subtle: #64748b;
+  --rw-primary: #64748b;
+  --rw-primary-pressed: #475569;
+  --rw-primary-soft: #e2e8f0;
+  --rw-accent: #a5b4fc;
   --rw-success: #16a34a;
   --rw-warning: #f59e0b;
   --rw-error: #ef4444;
-  --rw-wordmark: #3b1590;
+  --rw-wordmark: #0f172a;
   color-scheme: light;
 }
 
 .dark {
-  --rw-background: #100d19;
-  --rw-surface: #1b1627;
-  --rw-surface-muted: #16121f;
-  --rw-border: #2c253c;
-  --rw-border-strong: #3b3350;
-  --rw-text: #f4f2fa;
-  --rw-text-muted: #b9b2cc;
-  --rw-text-subtle: #8d86a3;
-  --rw-primary: #8b5cf6;
-  --rw-primary-pressed: #6d28d9;
-  --rw-primary-soft: rgb(124 58 237 / 0.18);
-  --rw-accent: #a78bfa;
+  --rw-background: #0f172a;
+  --rw-surface: #1e293b;
+  --rw-surface-muted: #162032;
+  --rw-border: #334155;
+  --rw-border-strong: #475569;
+  --rw-text: #f8fafc;
+  --rw-text-muted: #cbd5e1;
+  --rw-text-subtle: #94a3b8;
+  --rw-primary: #64748b;
+  --rw-primary-pressed: #475569;
+  --rw-primary-soft: rgb(148 163 184 / 0.18);
+  --rw-accent: #a5b4fc;
   --rw-success: #22c55e;
   --rw-warning: #fbbf24;
   --rw-error: #f87171;
-  --rw-wordmark: #f4f2fa;
+  --rw-wordmark: #f8fafc;
   color-scheme: dark;
 }
 

@@ -50,8 +50,8 @@ export function BrandIntro() {
             <rect className="a rev" x="262" y="90" width="400" height="100" />
           </clipPath>
           <linearGradient id="rw-intro-pin" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" className="[stop-color:#8B5CF6] dark:[stop-color:#A78BFA]" />
-            <stop offset="1" className="[stop-color:#6D28D9] dark:[stop-color:#7C3AED]" />
+            <stop offset="0" className="[stop-color:#64748B] dark:[stop-color:#94A3B8]" />
+            <stop offset="1" className="[stop-color:#475569] dark:[stop-color:#64748B]" />
           </linearGradient>
         </defs>
         <g transform="translate(150,120)">
@@ -67,11 +67,11 @@ export function BrandIntro() {
                 strokeWidth="4"
                 strokeLinejoin="round"
               />
-              <circle className="a disc fill-[#3B1590] dark:fill-[#2E1065]" cx="0" cy="-5" r="40" />
+              <circle className="a disc fill-[#1E293B] dark:fill-[#0F172A]" cx="0" cy="-5" r="40" />
               <g clipPath="url(#rw-intro-disc)">
                 <g className="a bld">
-                  <path transform="translate(-80,-64)" d={BRAND_MARK.buildingLeft} fill="#EDE5FF" />
-                  <path className="a shade" transform="translate(-80,-64)" d={BRAND_MARK.buildingRight} fill="#C3A9FD" />
+                  <path transform="translate(-80,-64)" d={BRAND_MARK.buildingLeft} fill="#F8FAFC" />
+                  <path className="a shade" transform="translate(-80,-64)" d={BRAND_MARK.buildingRight} fill="#CBD5E1" />
                 </g>
               </g>
             </g>
