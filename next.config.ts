@@ -1,19 +1,7 @@
 import type { NextConfig } from 'next';
 
 const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname : undefined;
-const mediaCdnHost = process.env.NEXT_PUBLIC_MEDIA_CDN_URL ? new URL(process.env.NEXT_PUBLIC_MEDIA_CDN_URL).hostname : undefined;
-const awsApiHost = process.env.AWS_API_BASE_URL ? new URL(process.env.AWS_API_BASE_URL).hostname : undefined;
-
-const imgOrigins = [
-  supabaseHost ? `https://${supabaseHost}` : 'https://*.supabase.co',
-  ...(mediaCdnHost ? [`https://${mediaCdnHost}`] : []),
-].join(' ');
-
-const connectOrigins = [
-  supabaseHost ? `https://${supabaseHost} wss://${supabaseHost}` : 'https://*.supabase.co wss://*.supabase.co',
-  ...(awsApiHost ? [`https://${awsApiHost}`] : []),
-  'https://control.msg91.com',
-].join(' ');
+const supabaseCsp = supabaseHost ? `https://${supabaseHost} wss://${supabaseHost}` : 'https://*.supabase.co wss://*.supabase.co';
 
 const CSP = [
   "default-src 'self'",
@@ -24,18 +12,12 @@ const CSP = [
   "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  `img-src 'self' data: blob: ${imgOrigins}`,
-  `connect-src 'self' ${connectOrigins}`,
+  `img-src 'self' data: blob: ${supabaseHost ? `https://${supabaseHost}` : 'https://*.supabase.co'}`,
+  `connect-src 'self' ${supabaseCsp} https://control.msg91.com`,
 ].join('; ');
 
-const remotePatterns: NonNullable<NextConfig['images']>['remotePatterns'] = [];
-if (supabaseHost) remotePatterns.push({ protocol: 'https', hostname: supabaseHost, pathname: '/storage/v1/object/public/**' });
-if (mediaCdnHost) remotePatterns.push({ protocol: 'https', hostname: mediaCdnHost, pathname: '/**' });
-
 const nextConfig: NextConfig = {
-  // Set NEXT_OUTPUT=standalone in AWS Docker/ECS/App Runner builds.
-  ...(process.env.NEXT_OUTPUT === 'standalone' ? { output: 'standalone' } : {}),
-  images: remotePatterns.length ? { remotePatterns } : undefined,
+  images: supabaseHost ? { remotePatterns: [{ protocol: 'https', hostname: supabaseHost, pathname: '/storage/v1/object/public/**' }] } : undefined,
   poweredByHeader: false,
   turbopack: {
     rules: {

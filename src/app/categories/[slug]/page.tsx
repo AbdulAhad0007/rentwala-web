@@ -5,10 +5,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { DownloadCtaBanner } from '@/components/DownloadCtaBanner';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { CATEGORIES, getCategoryBySlug } from '@/lib/catalog';
-import { getPublicCategories } from '@/lib/services/marketplace';
 import { breadcrumbJsonLd, buildMetadata, faqJsonLd } from '@/lib/seo';
-
-export const revalidate = 300;
 
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ slug: c.slug }));
@@ -27,18 +24,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
-async function getCategoryActiveCount(dbSlug: string): Promise<number | null> {
-  const res = await getPublicCategories();
-  if (res.error) return null;
-  return res.data.find((r) => r.slug === dbSlug)?.active_listings ?? 0;
-}
-
 export default async function CategoryDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const cat = getCategoryBySlug(slug);
   if (!cat) notFound();
-
-  const activeCount = await getCategoryActiveCount(cat.dbSlug);
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -64,17 +53,15 @@ export default async function CategoryDetailPage({ params }: { params: Promise<{
       />
 
       <div className="max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-wider text-primary">
-          RantWala Category · {typeof activeCount === 'number' && activeCount > 0 ? `${activeCount} active` : 'Discover nearby'}
-        </p>
+        <p className="text-xs font-bold uppercase tracking-wider text-primary">RantWala Category · Discover Nearby</p>
         <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-fg sm:text-5xl">{cat.headline}</h1>
         <p className="mt-5 text-base leading-relaxed text-fg-muted sm:text-lg">{cat.overview}</p>
         <div className="mt-7 flex flex-wrap gap-3">
-          <Link href={`/search?category=${cat.dbSlug}`} className="inline-flex h-11 items-center rounded-xl bg-primary px-5 text-sm font-bold text-white hover:bg-primary-pressed">
-            Search {cat.name}
+          <Link href="/download" className="inline-flex h-11 items-center rounded-xl bg-primary px-5 text-sm font-bold text-white hover:bg-primary-pressed">
+            Explore {cat.name} in App
           </Link>
-          <Link href="/download" className="inline-flex h-11 items-center rounded-xl border border-line-strong bg-surface px-5 text-sm font-bold text-fg hover:border-primary">
-            Explore on Mobile Map
+          <Link href="/how-it-works" className="inline-flex h-11 items-center rounded-xl border border-line-strong bg-surface px-5 text-sm font-bold text-fg hover:border-primary">
+            How Booking Works
           </Link>
         </div>
       </div>

@@ -1,24 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import type { Category } from '@/lib/shared/types';
 import { DownloadCtaBanner } from '@/components/DownloadCtaBanner';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { CATEGORIES, categoryHrefFromDbSlug } from '@/lib/catalog';
 import { HOMEPAGE_FAQS } from '@/lib/faq';
-import { getPublicCategories } from '@/lib/services/marketplace';
 import { faqJsonLd, organizationJsonLd, softwareAppJsonLd, websiteJsonLd } from '@/lib/seo';
 import { getAppDownloadCta } from '@/lib/site';
-
-export const revalidate = 300;
-
-async function getLiveCategoryCounts(): Promise<Map<string, number>> {
-  const counts = new Map<string, number>();
-  const res = await getPublicCategories();
-  for (const r of res.data as Category[]) {
-    counts.set(r.slug, r.active_listings ?? 0);
-  }
-  return counts;
-}
 
 const FEATURES = [
   {
@@ -47,8 +34,7 @@ const FEATURES = [
   },
 ] as const;
 
-export default async function HomePage() {
-  const counts = await getLiveCategoryCounts();
+export default function HomePage() {
   const appCta = getAppDownloadCta();
 
   const graph = {
@@ -141,25 +127,20 @@ export default async function HomePage() {
         </div>
 
         <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CATEGORIES.map((cat) => {
-            const count = counts.get(cat.dbSlug);
-            return (
-              <li key={cat.slug}>
-                <Link
-                  href={categoryHrefFromDbSlug(cat.dbSlug)}
-                  className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-5 transition hover:border-primary"
-                >
-                  <div>
-                    <h3 className="font-display text-lg font-semibold text-fg">{cat.name}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-fg-muted">{cat.shortDesc}</p>
-                  </div>
-                  <p className="mt-4 text-xs font-bold text-primary">
-                    {typeof count === 'number' && count > 0 ? `${count} active listings` : 'Explore category →'}
-                  </p>
-                </Link>
-              </li>
-            );
-          })}
+          {CATEGORIES.map((cat) => (
+            <li key={cat.slug}>
+              <Link
+                href={categoryHrefFromDbSlug(cat.dbSlug)}
+                className="flex h-full flex-col justify-between rounded-2xl border border-line bg-surface p-5 transition hover:border-primary"
+              >
+                <div>
+                  <h3 className="font-display text-lg font-semibold text-fg">{cat.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-fg-muted">{cat.shortDesc}</p>
+                </div>
+                <p className="mt-4 text-xs font-bold text-primary">Explore category →</p>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
 

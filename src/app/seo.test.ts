@@ -19,7 +19,9 @@ describe('web SEO, canonicals, redirects, and discoverability', () => {
     const rule = Array.isArray(r.rules) ? r.rules[0] : r.rules;
     expect(rule?.allow).toContain('/');
     expect(rule?.disallow).toContain('/api/');
+    expect(rule?.disallow).toContain('/login');
     expect(rule?.disallow).toContain('/dashboard');
+    expect(rule?.disallow).toContain('/onboarding');
   });
 
   it('exposes dynamic sitemap.xml covering all marketing, category, blog, and legal routes', () => {

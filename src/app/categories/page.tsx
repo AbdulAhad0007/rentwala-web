@@ -2,10 +2,7 @@ import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { DownloadCtaBanner } from '@/components/DownloadCtaBanner';
 import { CATEGORIES } from '@/lib/catalog';
-import { getPublicCategories } from '@/lib/services/marketplace';
 import { breadcrumbJsonLd, buildMetadata } from '@/lib/seo';
-
-export const revalidate = 300;
 
 export const metadata = buildMetadata({
   title: 'Rental Categories — Parking, Garages, Storage, Shops & Offices',
@@ -22,15 +19,7 @@ export const metadata = buildMetadata({
   ],
 });
 
-async function getCounts(): Promise<Map<string, number>> {
-  const map = new Map<string, number>();
-  const res = await getPublicCategories();
-  for (const r of res.data) map.set(r.slug, r.active_listings ?? 0);
-  return map;
-}
-
-export default async function CategoriesPage() {
-  const counts = await getCounts();
+export default function CategoriesPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Categories', path: '/categories' }])],
@@ -53,25 +42,20 @@ export default async function CategoriesPage() {
       </div>
 
       <section className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {CATEGORIES.map((cat) => {
-          const active = counts.get(cat.dbSlug);
-          return (
-            <article key={cat.slug} className="flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 transition hover:border-primary">
-              <div>
-                <h2 className="font-display text-xl font-semibold text-fg">{cat.name}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-fg-muted">{cat.shortDesc}</p>
-              </div>
-              <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-xs font-bold">
-                <span className="text-fg-subtle">
-                  {typeof active === 'number' && active > 0 ? `${active} active listings` : 'Open for listings'}
-                </span>
-                <Link href={`/categories/${cat.slug}`} className="text-primary hover:underline">
-                  Explore {cat.name} →
-                </Link>
-              </div>
-            </article>
-          );
-        })}
+        {CATEGORIES.map((cat) => (
+          <article key={cat.slug} className="flex flex-col justify-between rounded-2xl border border-line bg-surface p-6 transition hover:border-primary">
+            <div>
+              <h2 className="font-display text-xl font-semibold text-fg">{cat.name}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-fg-muted">{cat.shortDesc}</p>
+            </div>
+            <div className="mt-6 flex items-center justify-between border-t border-line pt-4 text-xs font-bold">
+              <span className="text-fg-subtle">Available in Android app</span>
+              <Link href={`/categories/${cat.slug}`} className="text-primary hover:underline">
+                Explore {cat.name} →
+              </Link>
+            </div>
+          </article>
+        ))}
       </section>
 
       <DownloadCtaBanner />
