@@ -2,16 +2,13 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { CANONICAL_DOMAIN } from '@/lib/site';
 
 /**
- * Handles canonical domain redirects (www -> apex, plus optional vercel.app -> apex
- * once DNS verification is active) and redirects disabled web auth routes to /download.
+ * Redirects disabled web auth routes to /download, and optionally redirects vercel.app
+ * aliases to the canonical custom domain when REDIRECT_VERCEL_DOMAIN=true.
+ * Note: www <-> apex canonical redirects are handled at Vercel Domains edge level
+ * to prevent edge/proxy redirect loops.
  */
 export function proxy(request: NextRequest) {
   const host = (request.headers.get('host') ?? '').toLowerCase().split(':')[0];
-
-  if (host === 'www.rantwala.in') {
-    const dest = new URL(request.nextUrl.pathname + request.nextUrl.search, CANONICAL_DOMAIN);
-    return NextResponse.redirect(dest, 308);
-  }
 
   if (
     process.env.REDIRECT_VERCEL_DOMAIN === 'true' &&
