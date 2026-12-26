@@ -42,6 +42,9 @@ export const metadata: Metadata = {
   publisher: 'RantWala',
   category: 'business',
   alternates: { canonical: `${CANONICAL_DOMAIN}/` },
+  verification: {
+    google: '7ZiIEOnYMcS5S37xD95Q7jSXdCgYaNCmoEhhvAXdlME',
+  },
   robots: {
     index: true,
     follow: true,
