@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Manrope, Sora } from 'next/font/google';
+import { AnalyticsScripts, GtmNoScript } from '@/components/AnalyticsScripts';
 import { BrandIntro } from '@/components/brand/BrandIntro';
 import { ErrorReporter } from '@/components/ErrorReporter';
 import { SiteFooter } from '@/components/SiteFooter';
@@ -94,6 +95,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="flex min-h-dvh flex-col">
+        <GtmNoScript />
+        <AnalyticsScripts />
         <ErrorReporter source="web" />
         <BrandIntro />
         <SiteHeader />

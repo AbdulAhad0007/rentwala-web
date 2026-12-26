@@ -27,6 +27,18 @@ export const env = {
   get siteUrl(): string {
     return process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || CANONICAL_DOMAIN;
   },
+  get gaMeasurementId(): string | null {
+    const id = process.env.NEXT_PUBLIC_GA_ID?.trim();
+    return id && /^G-[A-Z0-9]+$/.test(id) ? id : null;
+  },
+  get gtmId(): string | null {
+    const id = process.env.NEXT_PUBLIC_GTM_ID?.trim();
+    return id && /^GTM-[A-Z0-9]+$/.test(id) ? id : null;
+  },
+  get clarityId(): string | null {
+    const id = process.env.NEXT_PUBLIC_CLARITY_ID?.trim();
+    return id && /^[a-z0-9]{6,20}$/i.test(id) ? id : null;
+  },
   canonicalUrl: CANONICAL_DOMAIN,
   get configured(): boolean {
     return Boolean(

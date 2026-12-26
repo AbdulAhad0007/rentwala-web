@@ -8,12 +8,13 @@ const CSP = [
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
+  "frame-src 'self' https://www.googletagmanager.com",
   "object-src 'none'",
-  "script-src 'self' 'unsafe-inline'",
+  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  `img-src 'self' data: blob: ${supabaseHost ? `https://${supabaseHost}` : 'https://*.supabase.co'}`,
-  `connect-src 'self' ${supabaseCsp} https://control.msg91.com`,
+  `img-src 'self' data: blob: https://www.google-analytics.com https://www.googletagmanager.com https://c.clarity.ms https://c.bing.com ${supabaseHost ? `https://${supabaseHost}` : 'https://*.supabase.co'}`,
+  `connect-src 'self' ${supabaseCsp} https://control.msg91.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://www.googletagmanager.com https://*.clarity.ms`,
 ].join('; ');
 
 const nextConfig: NextConfig = {
