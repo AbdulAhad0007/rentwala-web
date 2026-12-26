@@ -1,29 +1,33 @@
 {
-  "name": "rentwala",
+  "name": "@rentwala/web",
+  "version": "0.1.0",
   "private": true,
-  "main": "./app/index.js",
-  "packageManager": "pnpm@10.18.0",
-  "engines": {
-    "node": ">=20.18"
-  },
   "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev",
-    "start": "pnpm --filter @rentwala/app start",
-    "android": "pnpm --filter @rentwala/app android",
-    "ios": "pnpm --filter @rentwala/app ios",
-    "app": "pnpm --filter @rentwala/app start",
-    "app:android": "pnpm --filter @rentwala/app android",
-    "app:clear": "pnpm --filter @rentwala/app start --clear",
-    "lint": "turbo run lint",
-    "typecheck": "turbo run typecheck",
-    "test": "turbo run test"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.7.0",
+    "@supabase/supabase-js": "^2.58.0",
+    "next": "16.4.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "server-only": "^0.0.1",
+    "zod": "^4.1.12"
   },
   "devDependencies": {
-    "turbo": "^2.5.8",
-    "typescript": "^5.9.3",
-    "vitest": "^3.2.4",
-    "dotenv": "^17.2.3",
-    "@types/node": "^22.18.0"
+    "@tailwindcss/turbopack": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.5",
+    "tailwindcss": "^4",
+    "typescript": "^5",
+    "vitest": "^3.2.4"
   }
 }
