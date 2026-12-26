@@ -1,0 +1,26 @@
+{
+  "name": "@rentwala/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@rentwala/constants": "workspace:*",
+    "@rentwala/shared-types": "workspace:*",
+    "@rentwala/utils": "workspace:*",
+    "@rentwala/validation": "workspace:*"
+  },
+  "peerDependencies": {
+    "@supabase/supabase-js": "^2.58.0"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "^2.58.0",
+    "typescript": "^5.9.3"
+  }
+}

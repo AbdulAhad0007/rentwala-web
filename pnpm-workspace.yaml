@@ -1,0 +1,14 @@
+packages:
+  - "app"
+  - "web"
+  - "admin"
+  - "packages/*"
+
+nodeLinker: hoisted
+autoInstallPeers: true
+strictPeerDependencies: false
+onlyBuiltDependencies:
+  - sharp
+  - unrs-resolver
+  - esbuild
+
