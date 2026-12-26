@@ -2,21 +2,22 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { profile as profileApi } from '@rentwala/api';
+import { msg91 } from '@rentwala/api';
 import { otpStepSchema, phoneStepSchema } from '@rentwala/validation';
+import { env } from '@/lib/env';
 import { createClient } from '@/lib/supabase/client';
 
-const RESEND_SECONDS = 60;
+const RESEND_SECONDS = 30;
 
 /**
- * "Login with mobile OTP" for the website. Same Supabase Auth flow as the app:
- * signInWithOtp (existing accounts only) -> SMS via the 2Factor Send SMS hook -> verifyOtp.
- * The 2Factor key lives only in the Edge Function secrets.
+ * "Login with mobile OTP" for the website via MSG91 OTP Widget + Supabase `msg91-otp-auth`.
+ * `MSG91_AUTHKEY` lives only in Supabase Edge Function secrets.
  */
 export function PhoneLogin({ next }: { next: string }) {
   const router = useRouter();
   const [phone, setPhone] = useState('');
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const [reqId, setReqId] = useState<string | null>(null);
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState<'send' | 'verify' | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string }>();
@@ -43,17 +44,42 @@ export function PhoneLogin({ next }: { next: string }) {
     setMsg(undefined);
     const parsed = phoneStepSchema.safeParse({ phone });
     if (!parsed.success) return setMsg({ ok: false, text: parsed.error.issues[0]?.message ?? 'Enter a valid mobile number' });
+    const e164 = parsed.data.phone;
     setBusy('send');
     try {
-      await profileApi.sendLoginOtp(createClient(), parsed.data.phone);
-      setSentTo(parsed.data.phone);
+      const sb = createClient();
+      const res = await msg91.sendMsg91Otp(sb, env.msg91, e164, 'login');
+      if (res.autoAccessToken) {
+        setBusy('verify');
+        await msg91.completeMsg91Login(sb, e164, res.autoAccessToken);
+        router.replace(next);
+        router.refresh();
+        return;
+      }
+      setSentTo(e164);
+      setReqId(res.reqId);
       setCode('');
       startCooldown();
-      setMsg({ ok: true, text: `OTP sent to +91 ${parsed.data.phone.slice(-10)}` });
+      setMsg({ ok: true, text: `OTP sent to +91 ${e164.slice(-10)}` });
     } catch (err) {
       const text = err instanceof Error ? err.message : 'Could not send OTP';
-      if (/security purposes|after \d+ seconds|rate limit/i.test(text)) startCooldown();
+      if (/rate limit|too many|after \d+ seconds/i.test(text)) startCooldown();
       setMsg({ ok: false, text });
+    } finally {
+      setBusy(null);
+    }
+  }
+
+  async function resend() {
+    if (!reqId || !sentTo) return void send();
+    setMsg(undefined);
+    setBusy('send');
+    try {
+      await msg91.retryMsg91Otp(env.msg91, reqId);
+      startCooldown();
+      setMsg({ ok: true, text: `OTP resent to +91 ${sentTo.slice(-10)}` });
+    } catch (err) {
+      setMsg({ ok: false, text: err instanceof Error ? err.message : 'Could not resend OTP' });
     } finally {
       setBusy(null);
     }
@@ -61,13 +87,15 @@ export function PhoneLogin({ next }: { next: string }) {
 
   async function verify(e: React.FormEvent) {
     e.preventDefault();
-    if (!sentTo) return;
+    if (!sentTo || !reqId) return;
     const parsed = otpStepSchema.safeParse({ phone: sentTo, token: code });
     if (!parsed.success) return setMsg({ ok: false, text: parsed.error.issues[0]?.message ?? 'Enter the 6-digit code' });
     setBusy('verify');
     setMsg(undefined);
     try {
-      await profileApi.verifyLoginOtp(createClient(), parsed.data.phone, parsed.data.token);
+      const sb = createClient();
+      const accessToken = await msg91.verifyMsg91WidgetCode(env.msg91, reqId, parsed.data.token);
+      await msg91.completeMsg91Login(sb, parsed.data.phone, accessToken);
       router.replace(next);
       router.refresh();
     } catch (err) {
@@ -107,8 +135,8 @@ export function PhoneLogin({ next }: { next: string }) {
             {busy === 'verify' ? 'Verifying…' : 'Verify & sign in'}
           </button>
           <div className="flex justify-between text-sm">
-            <button type="button" className="font-semibold text-fg-muted" onClick={() => { setSentTo(null); setMsg(undefined); }}>Change number</button>
-            <button type="button" className="font-bold text-primary disabled:text-fg-subtle" disabled={cooldown > 0 || busy !== null} onClick={() => void send()}>
+            <button type="button" className="font-semibold text-fg-muted" onClick={() => { setSentTo(null); setReqId(null); setMsg(undefined); }}>Change number</button>
+            <button type="button" className="font-bold text-primary disabled:text-fg-subtle" disabled={cooldown > 0 || busy !== null} onClick={() => void resend()}>
               {cooldown > 0 ? `Resend in ${cooldown}s` : 'Resend OTP'}
             </button>
           </div>

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.devfordevs.rentwala",
+      "sha256_cert_fingerprints": [
+        "A8:FB:AB:FA:79:DC:29:E9:5E:28:DC:D8:E3:48:A9:67:4C:A3:C4:65:77:3A:DF:C4:13:DD:A7:97:A5:04:78:C8"
+      ]
+    }
+  }
+]

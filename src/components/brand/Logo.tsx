@@ -40,9 +40,9 @@ function MarkSvg({ mode, className }: { mode: 'light' | 'dark'; className: strin
 export function Logo({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
   const s = { sm: ['h-6', 'text-lg'], md: ['h-8', 'text-[1.4rem]'], lg: ['h-11', 'text-3xl'] }[size];
   return (
-    <span className="inline-flex items-center gap-2" aria-label="RentWala">
+    <span className="inline-flex items-center gap-2" aria-label="RantWala">
       <LogoMark className={`${s[0]} w-auto shrink-0`} />
-      <span className={`font-display ${s[1]} font-bold tracking-tight text-wordmark`}>RentWala</span>
+      <span className={`font-display ${s[1]} font-bold tracking-tight text-wordmark`}>RantWala</span>
     </span>
   );
 }

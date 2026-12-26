@@ -3,44 +3,44 @@
 /* Dark mode is class-driven (.dark on <html>), set before paint by the theme script. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* RentWala semantic tokens — mirror packages/constants/src/tokens.ts */
+/* RantWala (RentWala) semantic design tokens — aligned across web & mobile. */
 :root {
-  --rw-background: #f8fafc;
+  --rw-background: #f8f7ff;
   --rw-surface: #ffffff;
-  --rw-surface-muted: #f1f5f9;
-  --rw-border: #e2e8f0;
-  --rw-border-strong: #cbd5e1;
-  --rw-text: #0f172a;
-  --rw-text-muted: #475569;
-  --rw-text-subtle: #64748b;
-  --rw-primary: #64748b;
-  --rw-primary-pressed: #475569;
-  --rw-primary-soft: #e2e8f0;
-  --rw-accent: #a5b4fc;
+  --rw-surface-muted: #f2eefc;
+  --rw-border: #e5dff4;
+  --rw-border-strong: #cdc4e6;
+  --rw-text: #171329;
+  --rw-text-muted: #504a68;
+  --rw-text-subtle: #6b6680;
+  --rw-primary: #7c3aed;
+  --rw-primary-pressed: #5b21b6;
+  --rw-primary-soft: #ede5ff;
+  --rw-accent: #a78bfa;
   --rw-success: #16a34a;
   --rw-warning: #f59e0b;
   --rw-error: #ef4444;
-  --rw-wordmark: #0f172a;
+  --rw-wordmark: #5b21b6;
   color-scheme: light;
 }
 
 .dark {
-  --rw-background: #0f172a;
-  --rw-surface: #1e293b;
-  --rw-surface-muted: #162032;
-  --rw-border: #334155;
-  --rw-border-strong: #475569;
-  --rw-text: #f8fafc;
-  --rw-text-muted: #cbd5e1;
-  --rw-text-subtle: #94a3b8;
-  --rw-primary: #64748b;
-  --rw-primary-pressed: #475569;
-  --rw-primary-soft: rgb(148 163 184 / 0.18);
-  --rw-accent: #a5b4fc;
+  --rw-background: #100c1c;
+  --rw-surface: #1a142c;
+  --rw-surface-muted: #151024;
+  --rw-border: #2c2444;
+  --rw-border-strong: #3d335c;
+  --rw-text: #f5f3ff;
+  --rw-text-muted: #c2bad9;
+  --rw-text-subtle: #968db3;
+  --rw-primary: #8b5cf6;
+  --rw-primary-pressed: #6d28d9;
+  --rw-primary-soft: rgb(124 58 237 / 0.2);
+  --rw-accent: #a78bfa;
   --rw-success: #22c55e;
   --rw-warning: #fbbf24;
   --rw-error: #f87171;
-  --rw-wordmark: #f8fafc;
+  --rw-wordmark: #f5f3ff;
   color-scheme: dark;
 }
 
@@ -63,12 +63,13 @@
   --color-wordmark: var(--rw-wordmark);
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-  --radius-sheet: 2rem;
+  --radius-sheet: 1.75rem;
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
 html {
   background: var(--rw-background);
+  scroll-behavior: smooth;
 }
 
 body {
@@ -76,6 +77,7 @@ body {
   color: var(--rw-text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
   transition: background-color 240ms var(--ease-standard), color 240ms var(--ease-standard);
 }
 
@@ -98,15 +100,15 @@ body {
 @keyframes rw-drop { 0% { transform: translateY(-170px); opacity: 0 } 35% { opacity: 1 } 50% { transform: translateY(0) } 68% { transform: translateY(-22px) } 84% { transform: translateY(0) } 92% { transform: translateY(-6px) } 100% { transform: translateY(0) } }
 @keyframes rw-float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-7px) } }
 @keyframes rw-sh { 0% { transform: scale(0); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
-@keyframes rw-shp { 0%, 100% { transform: scale(1) } 50% { transform: scale(0.82) } }
+@keyframes rw-shp { 0%, 100% { transform: scale(1); opacity: 0.7 } 50% { transform: scale(0.84); opacity: 0.32 } }
 @keyframes rw-pop { 0% { transform: scale(0) } 100% { transform: scale(1) } }
-@keyframes rw-rise { 0% { transform: translateY(60px); opacity: 0 } 100% { transform: translateY(0); opacity: 1 } }
+@keyframes rw-rise { 0% { transform: translateY(40px); opacity: 0 } 100% { transform: translateY(0); opacity: 1 } }
 @keyframes rw-fade { 0% { opacity: 0 } 100% { opacity: 1 } }
-@keyframes rw-ring { 0% { transform: scale(0.3); opacity: 0.7 } 100% { transform: scale(2.4); opacity: 0 } }
-@keyframes rw-slide { 0% { transform: translateX(-40px); opacity: 0 } 100% { transform: translateX(0); opacity: 1 } }
+@keyframes rw-ring { 0% { transform: scale(0.3); opacity: 0.7 } 100% { transform: scale(1.7); opacity: 0 } }
+@keyframes rw-slide { 0% { opacity: 0; transform: translateX(-16px) } 100% { opacity: 1; transform: translateX(0) } }
 @keyframes rw-rev { 0% { transform: scaleX(0) } 100% { transform: scaleX(1) } }
-@keyframes rw-out { to { opacity: 0; visibility: hidden } }
-
+@keyframes rw-out { 0% { opacity: 1; transform: scale(1) } 100% { opacity: 0; transform: scale(1.03); visibility: hidden } }
 @media (prefers-reduced-motion: reduce) {
-  .rw-intro .a { animation-duration: 1ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; }
+  .rw-intro .a { animation: none !important; }
+  html { scroll-behavior: auto; }
 }
