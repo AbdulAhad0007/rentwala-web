@@ -4,7 +4,7 @@ import { DownloadCtaBanner } from '@/components/DownloadCtaBanner';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { CATEGORIES, categoryHrefFromDbSlug } from '@/lib/catalog';
 import { HOMEPAGE_FAQS } from '@/lib/faq';
-import { faqJsonLd, organizationJsonLd, softwareAppJsonLd, websiteJsonLd } from '@/lib/seo';
+import { faqJsonLd, organizationJsonLd, siteNavigationJsonLd, softwareAppJsonLd, websiteJsonLd } from '@/lib/seo';
 import { getAppDownloadCta } from '@/lib/site';
 
 const FEATURES = [
@@ -39,7 +39,7 @@ export default function HomePage() {
 
   const graph = {
     '@context': 'https://schema.org',
-    '@graph': [organizationJsonLd(), websiteJsonLd(), softwareAppJsonLd(), faqJsonLd([...HOMEPAGE_FAQS])],
+    '@graph': [organizationJsonLd(), websiteJsonLd(), siteNavigationJsonLd(), softwareAppJsonLd(), faqJsonLd([...HOMEPAGE_FAQS])],
   };
 
   return (

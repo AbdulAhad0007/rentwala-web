@@ -95,8 +95,8 @@ export function websiteJsonLd() {
   return {
     '@type': 'WebSite',
     '@id': `${CANONICAL_DOMAIN}/#website`,
-    name: SITE.fullTitleName,
-    alternateName: ['RentWala', 'RantWala'],
+    name: SITE.brandName,
+    alternateName: ['RentWala', 'RantWala (RentWala)', 'Rant Wala', 'Rent Wala'],
     url: CANONICAL_DOMAIN,
     publisher: { '@id': `${CANONICAL_DOMAIN}/#organization` },
     potentialAction: {
@@ -161,6 +161,32 @@ export function faqJsonLd(items: { q: string; a: string }[]) {
         '@type': 'Answer',
         text: item.a,
       },
+    })),
+  };
+}
+
+export function siteNavigationJsonLd() {
+  const nav = [
+    { name: 'Explore Rentals', url: '/search' },
+    { name: 'Categories', url: '/categories' },
+    { name: 'Download App', url: '/download' },
+    { name: 'Features', url: '/features' },
+    { name: 'For Owners', url: '/for-owners' },
+    { name: 'For Renters', url: '/for-renters' },
+    { name: 'How It Works', url: '/how-it-works' },
+    { name: 'FAQ', url: '/faq' },
+    { name: 'Contact', url: '/contact' },
+  ];
+
+  return {
+    '@type': 'ItemList',
+    '@id': `${CANONICAL_DOMAIN}/#sitenav`,
+    name: 'RantWala Primary Navigation',
+    itemListElement: nav.map((item, idx) => ({
+      '@type': 'SiteNavigationElement',
+      position: idx + 1,
+      name: item.name,
+      url: canonical(item.url),
     })),
   };
 }

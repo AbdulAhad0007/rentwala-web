@@ -69,5 +69,10 @@ describe('web SEO, canonicals, redirects, and discoverability', () => {
     expect(m.name).toContain('RantWala');
     expect(m.name).toContain('RentWala');
     expect(m.theme_color).toBe('#7C3AED');
+    const sizes = new Set((m.icons ?? []).map((i) => i.sizes));
+    expect(sizes.has('48x48')).toBe(true);
+    expect(sizes.has('96x96')).toBe(true);
+    expect(sizes.has('192x192')).toBe(true);
+    expect(sizes.has('512x512')).toBe(true);
   });
 });
