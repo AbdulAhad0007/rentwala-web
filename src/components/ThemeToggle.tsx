@@ -18,9 +18,14 @@ function read(): Pref {
   }
 }
 
+function isDarkPref(pref: Pref): boolean {
+  if (pref === 'dark') return true;
+  if (pref === 'light') return false;
+  return typeof window !== 'undefined' && window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+
 function apply(pref: Pref) {
-  const dark = pref === 'dark' || (pref === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
-  document.documentElement.classList.toggle('dark', dark);
+  document.documentElement.classList.toggle('dark', isDarkPref(pref));
 }
 
 function subscribe(cb: () => void) {
@@ -32,11 +37,11 @@ function subscribe(cb: () => void) {
   };
 }
 
+/** Single-click Light <-> Dark toggle. Persists selection and applies immediately. */
 export function ThemeToggle() {
-  // localStorage is an external store: read it with useSyncExternalStore (server snapshot = light).
   const pref = useSyncExternalStore(subscribe, read, () => 'light' as Pref);
+  const dark = isDarkPref(pref);
 
-  // Follow OS changes while on "system".
   useEffect(() => {
     const mq = matchMedia('(prefers-color-scheme: dark)');
     const onChange = () => read() === 'system' && apply('system');
@@ -44,28 +49,24 @@ export function ThemeToggle() {
     return () => mq.removeEventListener('change', onChange);
   }, []);
 
-  const next: Record<Pref, Pref> = { light: 'dark', dark: 'system', system: 'light' };
-  const label: Record<Pref, string> = { light: 'Light', dark: 'Dark', system: 'System' };
-  const icon: Record<Pref, string> = { light: '☀', dark: '☾', system: '◐' };
-
   return (
     <button
       type="button"
       onClick={() => {
-        const p = next[pref];
+        const nextPref: Pref = dark ? 'light' : 'dark';
         try {
-          localStorage.setItem(KEY, p);
+          localStorage.setItem(KEY, nextPref);
         } catch {
           /* ignore */
         }
-        apply(p);
+        apply(nextPref);
         window.dispatchEvent(new Event(EVENT));
       }}
       className="inline-flex h-10 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm font-semibold text-fg-muted transition hover:text-fg"
-      aria-label={`Theme: ${label[pref]}. Click to change.`}
+      aria-label={dark ? 'Theme: Dark. Click for Light.' : 'Theme: Light. Click for Dark.'}
     >
-      <span aria-hidden="true">{icon[pref]}</span>
-      <span className="hidden sm:inline">{label[pref]}</span>
+      <span aria-hidden="true">{dark ? '☾' : '☀'}</span>
+      <span className="hidden sm:inline">{dark ? 'Dark' : 'Light'}</span>
     </button>
   );
 }
