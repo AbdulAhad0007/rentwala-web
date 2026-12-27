@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { breadcrumbJsonLd, buildMetadata, organizationJsonLd } from '@/lib/seo';
-import { SITE } from '@/lib/site';
 import { ContactForm } from './ContactForm';
 
 export const metadata = buildMetadata({
@@ -29,18 +28,10 @@ export default function ContactPage() {
           <h1 className="mt-2 font-display text-3xl font-bold tracking-tight text-fg sm:text-4xl">Contact RantWala</h1>
           <p className="mt-4 text-base leading-relaxed text-fg-muted">
             Have questions about bookings, property verification, Android Closed Testing, or data privacy? Reach our
-            support team using the form or email directly.
+            support team using the form.
           </p>
 
           <div className="mt-8 space-y-4">
-            <div className="rounded-2xl border border-line bg-surface p-5">
-              <p className="text-xs font-bold uppercase tracking-wider text-fg-subtle">Support Email</p>
-              <a href={`mailto:${SITE.supportEmail}`} className="mt-1 inline-block text-sm font-bold text-primary hover:underline">
-                {SITE.supportEmail}
-              </a>
-              <p className="mt-1 text-xs text-fg-subtle">Also configurable via `NEXT_PUBLIC_SUPPORT_EMAIL` and `platform_settings`.</p>
-            </div>
-
             <div className="rounded-2xl border border-line bg-surface p-5">
               <p className="text-xs font-bold uppercase tracking-wider text-fg-subtle">Helpful Links</p>
               <ul className="mt-2 space-y-1.5 text-sm text-fg-muted">
