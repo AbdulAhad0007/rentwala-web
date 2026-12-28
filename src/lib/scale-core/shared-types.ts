@@ -1,0 +1,45 @@
+import type { Category, ISODateString, Paise } from '../shared/types';
+export type { Category, ListingSearchResult } from '../shared/types';
+export interface ListingDetail {
+  id: string;
+  owner_id: string;
+  title: string;
+  description: string;
+  status: string;
+  category: Category;
+  location: { lat: number; lng: number; is_exact: boolean } | null;
+  locality: string | null;
+  city: string | null;
+  state: string | null;
+  postal_code: string | null;
+  country: string;
+  pricing: { hour: Paise | null; day: Paise | null; week: Paise | null; month: Paise | null; currency: string };
+  min_duration_minutes: number;
+  max_duration_minutes: number | null;
+  available_from: ISODateString | null;
+  available_until: ISODateString | null;
+  timezone: string;
+  amenities: string[];
+  rules: string | null;
+  restrictions: string | null;
+  attributes: Record<string, unknown>;
+  area_size?: number | null;
+  area_unit?: string | null;
+  is_verified_listing: boolean;
+  rating_avg: number | null;
+  rating_count: number;
+  images: { id: string; path: string; width: number | null; height: number | null; alt: string | null }[];
+  weekly_hours: { weekday: number; start: string; end: string }[];
+  owner: {
+    id: string;
+    display_name: string | null;
+    avatar_path: string | null;
+    is_verified_owner: boolean;
+    phone_verified: boolean;
+    email_verified: boolean;
+    member_since: ISODateString;
+  } | null;
+  private: Record<string, unknown> | null;
+  viewer: { is_owner: boolean; is_staff: boolean; has_confirmed_booking: boolean };
+  server_time: ISODateString;
+}

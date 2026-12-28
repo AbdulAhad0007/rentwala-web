@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { OptimizedImage } from '@/components/OptimizedImage';
 
 export const APP_SCREENSHOTS = [
   {
@@ -44,12 +44,13 @@ export function AppShowcase({ limit }: { limit?: number }) {
           className="overflow-hidden rounded-2xl border border-line bg-surface p-3 shadow-sm transition hover:border-primary/50"
         >
           <div className="relative aspect-[9/16] w-full overflow-hidden rounded-xl bg-surface-muted">
-            <Image
+            <OptimizedImage
               src={shot.src}
               alt={shot.alt}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               className="object-cover"
+              telemetryBucket="web-showcase"
             />
           </div>
           <figcaption className="mt-3 text-center font-display text-sm font-semibold text-fg">{shot.title}</figcaption>

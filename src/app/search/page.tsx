@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { DiscoverySearchClient } from '@/components/DiscoverySearchClient';
 import { DownloadCtaBanner } from '@/components/DownloadCtaBanner';
 import { BLOG_POSTS } from '@/lib/blog';
 import { CATEGORIES } from '@/lib/catalog';
@@ -30,10 +31,12 @@ export default function SearchPage() {
           Browse Spaces &amp; Guides on RantWala
         </h1>
         <p className="mt-3 text-base text-fg-muted">
-          Live GPS map discovery, hourly slot filtering, and booking requests run inside the RantWala Android app.
-          Explore supported rental categories and checklists below.
+          Search verified public spaces across RantWala (keyword, city, price, or smart natural-language discovery), or
+          open the Android app for real-time GPS map slots and instant owner chat.
         </p>
       </div>
+
+      <DiscoverySearchClient />
 
       <section className="mt-10">
         <h2 className="font-display text-xl font-bold text-fg">All Rental Categories</h2>
